@@ -1,0 +1,20 @@
+---
+import ButtonLink from "./ButtonLink.astro";
+import { contact, links, profile } from "@/data/content";
+---
+
+<section id="contact" class="section-shell py-20">
+  <div class="panel rounded-lg p-6 text-center sm:p-10">
+    <p class="text-sm font-semibold uppercase tracking-[0.18em] text-cyan-300">Contact</p>
+    <h2 class="mt-3 text-3xl font-semibold text-white">Open to internships and junior backend roles</h2>
+    <p class="mx-auto mt-5 max-w-2xl text-base leading-8 text-slate-300">
+      Based in {profile.location}. Available to connect through email, GitHub, and LinkedIn.
+    </p>
+    <p class="mt-4 text-cyan-100">{contact.email}</p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <ButtonLink href={links.github} variant="primary">GitHub</ButtonLink>
+      <ButtonLink href={links.linkedin}>LinkedIn</ButtonLink>
+      <ButtonLink href={links.cv} download>Download CV</ButtonLink>
+    </div>
+  </div>
+</section>

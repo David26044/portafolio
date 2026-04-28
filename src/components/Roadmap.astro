@@ -1,0 +1,26 @@
+---
+import SectionHeader from "./SectionHeader.astro";
+import { roadmap } from "@/data/content";
+---
+
+<section id="roadmap" class="section-shell py-20">
+  <SectionHeader
+    eyebrow="Growth Plan"
+    title="Technical growth path"
+    description="This roadmap shows the areas David is strengthening to grow as a Java backend developer."
+  />
+
+  <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+    {roadmap.map((stage, index) => (
+      <article class="panel rounded-lg p-5">
+        <span class="flex h-9 w-9 items-center justify-center rounded-md border border-cyan-300/30 bg-cyan-300/10 text-sm font-semibold text-cyan-200">
+          {index + 1}
+        </span>
+        <h3 class="mt-5 text-lg font-semibold text-white">{stage.title}</h3>
+        <ul class="mt-4 space-y-2 text-sm leading-6 text-slate-400">
+          {stage.items.slice(0, 4).map((item) => <li>{item.replace(/\.$/, "")}</li>)}
+        </ul>
+      </article>
+    ))}
+  </div>
+</section>

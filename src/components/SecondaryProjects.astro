@@ -1,0 +1,32 @@
+---
+import ButtonLink from "./ButtonLink.astro";
+import SectionHeader from "./SectionHeader.astro";
+import TechTags from "./TechTags.astro";
+import { secondaryProjects } from "@/data/content";
+---
+
+<section id="projects" class="section-shell py-20">
+  <SectionHeader
+    eyebrow="More Projects"
+    title="Java fundamentals and technical practice"
+    description="These projects support the main backend profile with Java networking, MVC architecture, data structures, and object-oriented programming."
+  />
+
+  <div class="grid gap-5 md:grid-cols-2">
+    {secondaryProjects.map((project) => (
+      <article class="panel rounded-lg p-6">
+        <h3 class="text-xl font-semibold text-white">{project.name}</h3>
+        <p class="mt-4 text-sm leading-7 text-slate-300">{project.description}</p>
+        <div class="mt-5">
+          <TechTags items={project.technologies} />
+        </div>
+        <ul class="mt-5 space-y-2 text-sm text-slate-400">
+          {project.highlights.map((item) => <li>{item}</li>)}
+        </ul>
+        <div class="mt-6">
+          <ButtonLink href={project.repository}>Repository</ButtonLink>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

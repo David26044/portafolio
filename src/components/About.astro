@@ -1,0 +1,26 @@
+---
+import SectionHeader from "./SectionHeader.astro";
+import { education, profile } from "@/data/content";
+---
+
+<section id="about" class="section-shell py-20">
+  <SectionHeader
+    eyebrow="About"
+    title="Focused on backend development with Java and Spring Boot"
+    description={profile.summary}
+  />
+  <div class="grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
+    <div class="panel rounded-lg p-6">
+      <p class="text-base leading-8 text-slate-300">{profile.goal}</p>
+      <p class="mt-5 text-base leading-8 text-slate-300">
+        I am especially interested in backend architecture, microservices, security, testing, cloud fundamentals, and improving projects step by step.
+      </p>
+    </div>
+    <div class="panel rounded-lg p-6">
+      <p class="text-sm font-semibold uppercase tracking-[0.18em] text-cyan-300">Education</p>
+      <h3 class="mt-3 text-xl font-semibold text-white">{education.title}</h3>
+      <p class="mt-2 text-slate-300">{education.institution}</p>
+      <p class="mt-1 text-sm text-slate-400">{education.period} · {education.semester}</p>
+    </div>
+  </div>
+</section>

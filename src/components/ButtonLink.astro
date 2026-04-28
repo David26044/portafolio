@@ -1,0 +1,23 @@
+---
+interface Props {
+  href: string;
+  variant?: "primary" | "secondary";
+  download?: boolean;
+}
+
+const { href, variant = "secondary", download = false } = Astro.props;
+const styles =
+  variant === "primary"
+    ? "border-cyan-300/60 bg-cyan-300 text-slate-950 hover:bg-cyan-200"
+    : "border-slate-600/70 bg-slate-900/60 text-slate-100 hover:border-cyan-300/60 hover:text-cyan-100";
+---
+
+<a
+  href={href}
+  download={download}
+  class={`inline-flex min-h-11 items-center justify-center rounded-md border px-5 py-2.5 text-sm font-semibold transition ${styles}`}
+  target={download ? undefined : "_blank"}
+  rel={download ? undefined : "noreferrer"}
+>
+  <slot />
+</a>
